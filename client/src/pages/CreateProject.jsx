@@ -20,7 +20,7 @@ export default function CreateProject() {
       setError("");
       setSuccess("");
 
-      await API.post("/projects", { name: trimmedName });
+      await API.post("/api/projects", { name: trimmedName });
 
       setSuccess("Project created successfully");
       setName("");

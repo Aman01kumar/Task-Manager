@@ -34,7 +34,7 @@ export default function Auth() {
       setSuccess("");
 
       if (isSignup) {
-        await API.post("/auth/register", {
+        await API.post("/api/auth/register", {
           name: name.trim(),
           email: email.trim(),
           password
@@ -50,7 +50,7 @@ export default function Auth() {
         return;
       }
 
-      const res = await API.post("/auth/login", {
+      const res = await API.post("/api/auth/login", {
         email: email.trim(),
         password
       });

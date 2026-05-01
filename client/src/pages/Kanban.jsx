@@ -19,7 +19,7 @@ export default function Kanban() {
 
     const fetchTasks = async () => {
       try {
-        const res = await API.get("/tasks");
+        const res = await API.get("/api/tasks");
         setTasks(res.data || []);
       } catch (err) {
         console.error(err);
@@ -53,7 +53,7 @@ export default function Kanban() {
     setTasks(updated);
 
     try {
-      await API.put(`/tasks/${draggableId}`, {
+      await API.put(`/api/tasks/${draggableId}`, {
         status: destination.droppableId,
       });
     } catch {
@@ -72,7 +72,7 @@ export default function Kanban() {
     );
 
     try {
-      await API.put(`/tasks/${id}`, { status });
+      await API.put(`/api/tasks/${id}`, { status });
     } catch {
       alert("Status update failed");
       setTasks(prevTasks);
@@ -87,7 +87,7 @@ export default function Kanban() {
     if (!window.confirm("Delete this task?")) return;
 
     try {
-      await API.delete(`/tasks/${id}`);
+      await API.delete(`/api/tasks/${id}`);
       setTasks((prev) => prev.filter((t) => t._id !== id));
     } catch {
       alert("Delete failed");

@@ -11,7 +11,7 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const res = await API.get("/tasks");
+        const res = await API.get("/api/tasks");
         setTasks(res.data || []);
       } catch {
         console.error("Failed to load tasks");
@@ -105,7 +105,7 @@ export default function Dashboard() {
     if (!window.confirm("Delete this task?")) return;
 
     try {
-      await API.delete(`/tasks/${id}`);
+      await API.delete(`/api/tasks/${id}`);
       setTasks(prev => prev.filter(t => t._id !== id));
     } catch {
       alert("Delete failed");

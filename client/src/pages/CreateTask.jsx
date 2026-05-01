@@ -23,11 +23,11 @@ export default function CreateTask() {
       try {
         setDataLoading(true);
 
-        const projectRes = await API.get("/projects");
+        const projectRes = await API.get("/api/projects");
         setProjects(projectRes.data || []);
 
         if (user.role === "admin") {
-          const usersRes = await API.get("/auth/users");
+          const usersRes = await API.get("/api/auth/users");
           setUsers(usersRes.data || []);
         }
 
@@ -52,7 +52,7 @@ export default function CreateTask() {
       setError("");
       setSuccess("");
 
-      await API.post("/tasks", {
+      await API.post("/api/tasks", {
         title,
         assignedTo: assignedTo || null,
         project,

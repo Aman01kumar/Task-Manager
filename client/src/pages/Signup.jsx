@@ -28,7 +28,7 @@ export default function Signup() {
       setLoading(true);
       setError("");
 
-      await API.post("/auth/register", {
+      await API.post("/api/auth/register", {
         name,
         email,
         password
